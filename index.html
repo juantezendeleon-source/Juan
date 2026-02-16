@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Cumpleaños del Cara de Mono 🐒🔥</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:black;
+    color:white;
+    font-family: Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+.contenedor{
+    position:relative;
+    top:50%;
+    transform:translateY(-50%);
+    animation: aparecer 2s ease-in-out;
+    z-index:2;
+}
+
+h1{
+    font-size:3em;
+    color:#ffd700;
+    animation: brillo 1.5s infinite alternate;
+}
+
+p{
+    font-size:1.4em;
+    margin:20px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:1.1em;
+    border:none;
+    border-radius:40px;
+    background:#ffd700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ff0000;
+    color:white;
+}
+
+@keyframes aparecer{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes brillo{
+    from{text-shadow:0 0 10px #ffd700;}
+    to{text-shadow:0 0 35px #ff0000;}
+}
+
+/* Confeti */
+.confeti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    top:-10px;
+    animation: caer linear infinite;
+}
+
+@keyframes caer{
+    to{
+        transform: translateY(100vh) rotate(720deg);
+    }
+}
+
+/* Fuegos */
+.fuego{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    animation: explotar 1s ease-out forwards;
+}
+
+@keyframes explotar{
+    to{
+        transform: scale(20);
+        opacity:0;
+    }
+}
+
+.mono{
+    font-size:80px;
+    animation: bailar 1s infinite alternate;
+}
+
+@keyframes bailar{
+    from{transform: rotate(-10deg);}
+    to{transform: rotate(10deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <div class="mono">🐒</div>
+    <h1>🔥 ¡Feliz Cumpleaños Cara de Mono! 🔥</h1>
+    <p>
+        Juan Elías Tezen de León 😎 <br><br>
+        Dios te bendiga siempre 🙌✨ <br>
+        Que este día tan especial la pases increíble 🎂🎊 <br><br>
+        A veces me caes mal… 😒 <br>
+        pero ni modo, toca soportar jajajaja 😂🔥 <br><br>
+        ¡Siempre serás mi hermano mayor favorito!
+    </p>
+
+    <button onclick="megaExplosion()">💥 TOCA AQUÍ 💥</button>
+</div>
+
+<audio autoplay loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+</audio>
+
+<script>
+
+// Confeti infinito
+for(let i=0; i<120; i++){
+    let confeti = document.createElement("div");
+    confeti.classList.add("confeti");
+    confeti.style.left = Math.random() * 100 + "vw";
+    confeti.style.backgroundColor =
+        ["#ff0","#0ff","#f0f","#0f0","#f00","#00f","#fff"][Math.floor(Math.random()*7)];
+    confeti.style.animationDuration = (Math.random()*3+2) + "s";
+    document.body.appendChild(confeti);
+}
+
+// Fuegos automáticos
+function fuegoArtificial(){
+    let fuego = document.createElement("div");
+    fuego.classList.add("fuego");
+    fuego.style.left = Math.random() * 100 + "vw";
+    fuego.style.top = Math.random() * 100 + "vh";
+    fuego.style.backgroundColor =
+        ["#ff0","#0ff","#f0f","#0f0","#f00","#00f","#fff"][Math.floor(Math.random()*7)];
+    document.body.appendChild(fuego);
+    setTimeout(()=>{fuego.remove();},1000);
+}
+
+setInterval(fuegoArtificial, 500);
+
+// Mega explosión
+function megaExplosion(){
+    for(let i=0;i<50;i++){
+        setTimeout(fuegoArtificial, i*50);
+    }
+    alert("Aunque seas cara de mono 🐒🔥, siempre vas a ser mi hermano mayor… aunque me caigas mal a veces 😂😎");
+}
+</script>
+
+</body>
+</html>
